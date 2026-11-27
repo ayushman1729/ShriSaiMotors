@@ -244,8 +244,9 @@
 
       <div class="btn-row">
         <button id="generate-btn" class="btn btn-red" type="button">🔄 Update QR Code</button>
-        <button id="print-btn" class="btn btn-dark" type="button">🖨️ Print / Save Standee PDF</button>
-        <button id="download-btn" class="btn btn-light" type="button">⬇️ Download QR PNG</button>
+        <button id="download-standee-btn" class="btn btn-dark" type="button">🖼️ Download Full Standee PNG</button>
+        <button id="print-btn" class="btn btn-light" type="button">🖨️ Print / Save Standee PDF</button>
+        <button id="download-btn" class="btn btn-light" type="button">⬇️ Download QR Only (PNG)</button>
         <a id="test-link" href="index.html" target="_blank" class="btn btn-light">👀 Preview Customer Page</a>
       </div>
     </aside>
@@ -282,6 +283,7 @@
   </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script src="config.js"></script>
   <script>
     (function () {
@@ -328,6 +330,18 @@
 
       document.getElementById("generate-btn").addEventListener("click", renderQR);
       document.getElementById("print-btn").addEventListener("click", () => window.print());
+      document.getElementById("download-standee-btn").addEventListener("click", async () => {
+        const card = document.querySelector(".standee");
+        if (typeof html2canvas === "undefined" || !card) {
+          window.print();
+          return;
+        }
+        const canvas = await html2canvas(card, { scale: 3, useCORS: true });
+        const a = document.createElement("a");
+        a.href = canvas.toDataURL("image/png");
+        a.download = "shri-sai-motors-standee.png";
+        a.click();
+      });
       document.getElementById("download-btn").addEventListener("click", () => {
         const img = qrContainer.querySelector("img");
         const canvas = qrContainer.querySelector("canvas");
