@@ -1,0 +1,9 @@
+{
+  "name": "shri-sai-motors-review-qr",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "python -m http.server 5500",
+    "start": "python -m http.server 5500"
+  }
+}

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Shri Sai Motors - Hero MotoCorp | Google Review</title>
+  <meta name="description" content="Share your experience with Shri Sai Motors - Hero MotoCorp, Mahuadih, Deoria on Google." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header / Agency Branding -->
+    <header class="hero-header">
+      <div class="hero-bg-overlay"></div>
+      <div class="hero-content">
+        <div class="brand-badge">
+          <span class="hero-dot"></span>
+          <span>HERO MOTOCORP AUTHORIZED</span>
+        </div>
+        <h1 id="biz-name">Shri Sai Motors</h1>
+        <p class="biz-sub" id="biz-address">Mahuadih, Hata Road, Deoria, UP 274201</p>
+        <div class="rating-pill">
+          <span class="g-logo">G</span>
+          <span class="stars">★★★★★</span>
+          <span class="rating-text">4.1 • 105+ Google Reviews</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Real Showroom Photo Strip -->
+    <section class="gallery-strip" aria-label="Showroom photos">
+      <div class="gallery-card">
+        <img src="assets/showroom.jpg" alt="Shri Sai Motors Showroom" />
+        <span>Showroom</span>
+      </div>
+      <div class="gallery-card">
+        <img src="assets/service.jpg" alt="Shri Sai Motors Service Desk" />
+        <span>Service Desk</span>
+      </div>
+      <div class="gallery-card">
+        <img src="assets/workshop.jpg" alt="Shri Sai Motors Workshop" />
+        <span>Workshop</span>
+      </div>
+    </section>
+
+    <!-- Quick Steps Banner -->
+    <section class="steps-strip" aria-label="How it works">
+      <div class="step-item">
+        <span class="step-num">1</span>
+        <span>Comment चुनें</span>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step-item">
+        <span class="step-num">2</span>
+        <span>Button दबाएं</span>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step-item">
+        <span class="step-num">3</span>
+        <span>Google पर Paste करें</span>
+      </div>
+    </section>
+
+    <!-- Controls: Language + Category + Random -->
+    <section class="controls-card">
+      <div class="controls-top">
+        <div class="lang-toggle" role="group" aria-label="Language filter">
+          <button class="lang-btn active" data-lang="all">All</button>
+          <button class="lang-btn" data-lang="en">English</button>
+          <button class="lang-btn" data-lang="hi">हिंदी</button>
+        </div>
+        <button id="shuffle-btn" class="shuffle-btn" type="button">
+          🎲 Pick Random
+        </button>
+      </div>
+
+      <div class="category-pills" role="tablist" aria-label="Review categories">
+        <button class="cat-pill active" data-cat="all">All / सभी</button>
+        <button class="cat-pill" data-cat="sales">🏍️ New Bike</button>
+        <button class="cat-pill" data-cat="service">🔧 Servicing</button>
+        <button class="cat-pill" data-cat="staff">🤝 Staff</button>
+        <button class="cat-pill" data-cat="parts">⚙️ Genuine Parts</button>
+      </div>
+    </section>
+
+    <!-- Suggested Comments List -->
+    <main class="comments-section">
+      <div class="section-heading">
+        <h2>एक अच्छा Comment चुनें (Tap to Select)</h2>
+        <span id="comment-count" class="count-badge">0 comments</span>
+      </div>
+      <div id="comments-list" class="comments-list"></div>
+    </main>
+
+    <!-- Sticky Bottom Action Bar -->
+    <footer class="bottom-dock">
+      <div class="selected-preview-wrap">
+        <div class="preview-header">
+          <label for="selected-comment">Selected Comment (आप चाहें तो बदल सकते हैं):</label>
+          <button id="copy-only-btn" class="copy-mini-btn" type="button">📋 Copy</button>
+        </div>
+        <textarea id="selected-comment" rows="3" placeholder="ऊपर से कोई एक comment चुनें या यहाँ अपना अनुभव लिखें..."></textarea>
+
+        <div class="bike-chips">
+          <span class="chips-label">Bike जोड़ें:</span>
+          <button type="button" class="bike-chip" data-bike="Hero Splendor+">Splendor+</button>
+          <button type="button" class="bike-chip" data-bike="Hero HF Deluxe">HF Deluxe</button>
+          <button type="button" class="bike-chip" data-bike="Hero Glamour">Glamour</button>
+          <button type="button" class="bike-chip" data-bike="Hero Xtreme 125R">Xtreme 125R</button>
+          <button type="button" class="bike-chip" data-bike="Hero Pleasure+">Pleasure+</button>
+        </div>
+      </div>
+
+      <button id="submit-review-btn" class="primary-cta" type="button">
+        <span>⭐ Copy Comment &amp; Post on Google</span>
+        <small>Comment अपने आप Copy होगा और Google Review खुलेगा</small>
+      </button>
+    </footer>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Redirect Helper Modal -->
+  <div id="redirect-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-icon">✅</div>
+      <h3>Comment Copied! (कॉपी हो गया)</h3>
+      <p>
+        अब Google Review बॉक्स में जाकर <strong>5 Stars (★★★★★)</strong> चुनें,
+        और बॉक्स में उंगली दबाकर <strong>Paste</strong> कर दें।
+      </p>
+      <div class="modal-actions">
+        <a id="open-google-link" href="#" target="_blank" rel="noopener noreferrer" class="modal-btn-primary">
+          Open Google Review Now →
+        </a>
+        <button id="close-modal-btn" type="button" class="modal-btn-secondary">
+          दूसरा Comment चुनें
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QR Standee Generator | Shri Sai Motors - Hero MotoCorp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", "Noto Sans Devanagari", system-ui, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 20px;
+    }
+    .layout {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+    .panel {
+      background: #fff;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      border: 1px solid #e2e8f0;
+    }
+    .panel h1 {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .panel p.sub {
+      font-size: 13px;
+      color: #64748b;
+      margin-bottom: 16px;
+    }
+    .field {
+      margin-bottom: 14px;
+    }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: #334155;
+    }
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 13px;
+      font-family: inherit;
+    }
+    .field input:focus {
+      outline: none;
+      border-color: #e31e24;
+    }
+    .hint {
+      font-size: 11.5px;
+      color: #64748b;
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+    .btn-row {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 16px;
+    }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+    }
+    .btn-red { background: #e31e24; color: #fff; }
+    .btn-dark { background: #0f172a; color: #fff; }
+    .btn-light { background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; }
+
+    /* Printable Standee Card */
+    .standee-wrap {
+      display: flex;
+      justify-content: center;
+    }
+    .standee {
+      width: 420px;
+      background: #fff;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.12);
+      border: 2px solid #e2e8f0;
+      text-align: center;
+    }
+    .standee-top {
+      position: relative;
+      background: linear-gradient(135deg, rgba(24, 24, 27, 0.78) 0%, rgba(185, 20, 26, 0.85) 100%), url("assets/showroom.jpg");
+      background-size: cover;
+      background-position: center;
+      color: #fff;
+      padding: 24px 20px 20px;
+    }
+    .standee-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      margin-bottom: 8px;
+    }
+    .standee-top h2 {
+      font-size: 26px;
+      font-weight: 800;
+    }
+    .standee-top .loc {
+      font-size: 12.5px;
+      opacity: 0.85;
+      margin-top: 3px;
+    }
+    .standee-body {
+      padding: 22px 24px 24px;
+    }
+    .google-stars {
+      font-size: 26px;
+      color: #f59e0b;
+      letter-spacing: 3px;
+      margin-bottom: 4px;
+    }
+    .cta-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: #111827;
+    }
+    .cta-hindi {
+      font-size: 14px;
+      font-weight: 700;
+      color: #e31e24;
+      margin-top: 2px;
+      margin-bottom: 16px;
+    }
+    .qr-box {
+      display: inline-flex;
+      padding: 14px;
+      background: #fff;
+      border: 3px solid #111827;
+      border-radius: 18px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      margin-bottom: 14px;
+    }
+    #qrcode {
+      width: 210px;
+      height: 210px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .standee-steps {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 12px 14px;
+      text-align: left;
+      font-size: 12.5px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .standee-steps div {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+    }
+    .s-num {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #e31e24;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .standee-footer {
+      margin-top: 14px;
+      font-size: 11.5px;
+      color: #64748b;
+      font-weight: 600;
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .panel { display: none; }
+      .layout { display: block; }
+      .standee {
+        box-shadow: none;
+        margin: 12px auto;
+        border: 2px solid #cbd5e1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <!-- Left: Controls -->
+    <aside class="panel">
+      <h1>QR Standee Setup</h1>
+      <p class="sub">Apne showroom desk par lagane ke liye QR code poster yahan se banayein aur print karein.</p>
+
+      <div class="field">
+        <label for="page-url">1. Review Page URL (Jahan aapne website host ki hai)</label>
+        <input id="page-url" type="url" placeholder="https://shrisaimotos.netlify.app" />
+        <p class="hint">
+          Note: Customer ke phone se scan karne ke liye is folder ko Netlify / Vercel / GitHub Pages par free host karein aur uska link yahan dalein.
+        </p>
+      </div>
+
+      <div class="field">
+        <label for="google-url">2. Google "Ask for Reviews" Link (Optional)</label>
+        <input id="google-url" type="url" placeholder="https://g.page/r/XXXXXXXXX/review" />
+        <p class="hint">
+          Google Business Profile → "Ask for reviews" se apna short link copy karke yahan paste karein.
+        </p>
+      </div>
+
+      <div class="btn-row">
+        <button id="generate-btn" class="btn btn-red" type="button">🔄 Update QR Code</button>
+        <button id="print-btn" class="btn btn-dark" type="button">🖨️ Print / Save Standee PDF</button>
+        <button id="download-btn" class="btn btn-light" type="button">⬇️ Download QR PNG</button>
+        <a id="test-link" href="index.html" target="_blank" class="btn btn-light">👀 Preview Customer Page</a>
+      </div>
+    </aside>
+
+    <!-- Right: Printable Standee -->
+    <main class="standee-wrap">
+      <div class="standee">
+        <div class="standee-top">
+          <div class="standee-badge">HERO MOTOCORP AUTHORIZED</div>
+          <h2>Shri Sai Motors</h2>
+          <div class="loc">Mahuadih, Hata Road, Deoria, UP 274201</div>
+        </div>
+        <div class="standee-body">
+          <div class="google-stars">★★★★★</div>
+          <div class="cta-title">Scan &amp; Review Us on Google</div>
+          <div class="cta-hindi">स्कैन करें और 10 सेकंड में अपना रिव्यू दें</div>
+
+          <div class="qr-box">
+            <div id="qrcode"></div>
+          </div>
+
+          <div class="standee-steps">
+            <div><span class="s-num">1</span> अपने फोन के कैमरे से QR Code स्कैन करें</div>
+            <div><span class="s-num">2</span> स्क्रीन पर दिख रहे अच्छे Comments में से एक चुनें</div>
+            <div><span class="s-num">3</span> "Post on Google" दबाएं और Paste करके Submit करें</div>
+          </div>
+
+          <div class="standee-footer">
+            Thank you for choosing Shri Sai Motors! 🙏
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="config.js"></script>
+  <script>
+    (function () {
+      const pageUrlInput = document.getElementById("page-url");
+      const googleUrlInput = document.getElementById("google-url");
+      const qrContainer = document.getElementById("qrcode");
+      const testLink = document.getElementById("test-link");
+
+      // Default page URL based on current location
+      const defaultPageUrl = window.location.href.replace(/qr-stand\.html.*$/, "index.html");
+      pageUrlInput.value = defaultPageUrl;
+
+      if (window.APP_CONFIG && window.APP_CONFIG.googleReviewUrl) {
+        googleUrlInput.value = window.APP_CONFIG.googleReviewUrl;
+      }
+
+      function buildFinalUrl() {
+        let base = pageUrlInput.value.trim() || defaultPageUrl;
+        const gUrl = googleUrlInput.value.trim();
+        if (gUrl) {
+          const sep = base.includes("?") ? "&" : "?";
+          base += sep + "reviewUrl=" + encodeURIComponent(gUrl);
+        }
+        return base;
+      }
+
+      function renderQR() {
+        const finalUrl = buildFinalUrl();
+        testLink.href = finalUrl;
+        qrContainer.innerHTML = "";
+        if (typeof QRCode === "undefined") {
+          qrContainer.innerHTML = '<p style="font-size:12px;color:#dc2626;padding:12px;">Internet required to load QR generator library.</p>';
+          return;
+        }
+        new QRCode(qrContainer, {
+          text: finalUrl,
+          width: 210,
+          height: 210,
+          colorDark: "#111827",
+          colorLight: "#ffffff",
+          correctLevel: QRCode.CorrectLevel.H,
+        });
+      }
+
+      document.getElementById("generate-btn").addEventListener("click", renderQR);
+      document.getElementById("print-btn").addEventListener("click", () => window.print());
+      document.getElementById("download-btn").addEventListener("click", () => {
+        const img = qrContainer.querySelector("img");
+        const canvas = qrContainer.querySelector("canvas");
+        const dataUrl = canvas ? canvas.toDataURL("image/png") : img ? img.src : null;
+        if (!dataUrl) return;
+        const a = document.createElement("a");
+        a.href = dataUrl;
+        a.download = "shri-sai-motors-review-qr.png";
+        a.click();
+      });
+
+      renderQR();
+    })();
+  </script>
+</body>
+</html>
