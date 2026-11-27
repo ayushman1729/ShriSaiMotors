@@ -77,6 +77,10 @@
     });
   }
 
+  function scrollToActionCard() {
+    document.querySelector(".bottom-dock")?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
   function selectComment(item) {
     selectedId = item.id;
     textareaEl.value = item.text;
@@ -115,7 +119,7 @@
       card.addEventListener("click", () => {
         selectComment(item);
         showToast("Comment selected! Ready to post.");
-        document.querySelector(".bottom-dock")?.scrollIntoView({ behavior: "smooth", block: "center" });
+        scrollToActionCard();
       });
       card.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
@@ -162,6 +166,7 @@
     const pick = pool[Math.floor(Math.random() * pool.length)];
     selectComment(pick);
     showToast("🎲 New comment picked!");
+    scrollToActionCard();
   });
 
   // Bike model chips
