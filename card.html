@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Visiting Card | Shri Sai Motors - Hero MotoCorp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", "Noto Sans Devanagari", system-ui, sans-serif;
+      background: #0f172a;
+      color: #111827;
+      min-height: 100vh;
+      padding: 20px 14px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .top-tools {
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .tool-btn {
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tool-btn.primary {
+      background: #e31e24;
+      border-color: #e31e24;
+    }
+
+    /* Digital Visiting Card */
+    .vcard {
+      width: 100%;
+      max-width: 420px;
+      background: #ffffff;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .vcard-banner {
+      position: relative;
+      height: 155px;
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.62), rgba(185, 20, 26, 0.86)), url("assets/showroom.jpg");
+      background-size: cover;
+      background-position: center;
+      color: #fff;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .vcard-badge {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      background: rgba(255,255,255,0.16);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+    }
+
+    .vcard-banner h1 {
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    }
+    .vcard-banner p {
+      font-size: 12px;
+      opacity: 0.92;
+      margin-top: 2px;
+    }
+
+    .vcard-body {
+      padding: 18px 18px 20px;
+    }
+
+    /* Quick Action Grid */
+    .action-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .act-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      color: #111827;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 10px 4px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .act-item .ico { font-size: 18px; }
+    .act-item.highlight {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: #b9141a;
+    }
+
+    /* Details List */
+    .details-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 12.5px;
+      margin-bottom: 14px;
+    }
+    .detail-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      line-height: 1.4;
+    }
+    .detail-row .d-ico { flex-shrink: 0; font-size: 15px; }
+    .detail-row strong { display: block; font-size: 11px; color: #64748b; text-transform: uppercase; letter-spacing: 0.4px; }
+
+    /* Services Tags */
+    .services-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .srv-tag {
+      background: #f1f5f9;
+      color: #334155;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    /* QR Section inside Visiting Card */
+    .qr-strip {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: linear-gradient(135deg, #111827 0%, #2b0f14 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 12px 14px;
+    }
+    .qr-mini-box {
+      background: #fff;
+      padding: 7px;
+      border-radius: 12px;
+      flex-shrink: 0;
+    }
+    #card-qr {
+      width: 92px;
+      height: 92px;
+    }
+    .qr-info h2 {
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 3px;
+    }
+    .qr-info p {
+      font-size: 11.5px;
+      color: rgba(255,255,255,0.82);
+      line-height: 1.4;
+      margin-bottom: 8px;
+    }
+    .qr-switch {
+      display: inline-flex;
+      gap: 5px;
+    }
+    .qr-mode-btn {
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .qr-mode-btn.active {
+      background: #e31e24;
+      border-color: #e31e24;
+    }
+
+    .save-vcf-btn {
+      width: 100%;
+      margin-top: 12px;
+      border: none;
+      background: #e31e24;
+      color: #fff;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .top-tools, .qr-switch, .save-vcf-btn { display: none; }
+      .vcard { box-shadow: none; border: 1px solid #cbd5e1; margin: 16px auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-tools">
+    <button id="download-card-btn" class="tool-btn primary" type="button">🖼️ Download Card Image</button>
+    <button id="print-card-btn" class="tool-btn" type="button">🖨️ Print Card</button>
+    <button id="share-card-btn" class="tool-btn" type="button">📲 Share on WhatsApp</button>
+  </div>
+
+  <main class="vcard" id="visiting-card">
+    <header class="vcard-banner">
+      <div class="vcard-badge">HERO MOTOCORP AUTHORIZED</div>
+      <h1>Shri Sai Motors</h1>
+      <p>Authorized Sales, Service &amp; Genuine Spare Parts</p>
+    </header>
+
+    <div class="vcard-body">
+      <!-- 1-Tap Actions -->
+      <div class="action-grid">
+        <a href="tel:+919336531183" class="act-item">
+          <span class="ico">📞</span>
+          <span>Call</span>
+        </a>
+        <a href="https://wa.me/919336531183" target="_blank" rel="noopener noreferrer" class="act-item">
+          <span class="ico">💬</span>
+          <span>WhatsApp</span>
+        </a>
+        <a href="https://www.google.com/maps/search/?api=1&query=Shri+Sai+Motors+Hero+MotoCorp+Mahuadih+Deoria" target="_blank" rel="noopener noreferrer" class="act-item">
+          <span class="ico">📍</span>
+          <span>Location</span>
+        </a>
+        <a href="index.html" class="act-item highlight">
+          <span class="ico">⭐</span>
+          <span>Review</span>
+        </a>
+      </div>
+
+      <!-- Agency Details -->
+      <div class="details-box">
+        <div class="detail-row">
+          <span class="d-ico">📍</span>
+          <div>
+            <strong>Address</strong>
+            Mahuadih, Hata Road, Deoria, Uttar Pradesh - 274201
+          </div>
+        </div>
+        <div class="detail-row">
+          <span class="d-ico">📱</span>
+          <div>
+            <strong>Mobile / Enquiry</strong>
+            +91 9336531183
+          </div>
+        </div>
+        <div class="detail-row">
+          <span class="d-ico">🕒</span>
+          <div>
+            <strong>Showroom &amp; Workshop Timings</strong>
+            9:00 AM – 6:00 PM
+          </div>
+        </div>
+      </div>
+
+      <!-- Services -->
+      <div class="services-wrap">
+        <span class="srv-tag">🏍️ New Hero Bikes &amp; Scooters</span>
+        <span class="srv-tag">💳 Easy Finance</span>
+        <span class="srv-tag">🔧 1-Hour Express Service</span>
+        <span class="srv-tag">⚙️ Genuine Hero Parts</span>
+        <span class="srv-tag">📄 Insurance &amp; RC</span>
+      </div>
+
+      <!-- QR Code Strip -->
+      <div class="qr-strip">
+        <div class="qr-mini-box">
+          <div id="card-qr"></div>
+        </div>
+        <div class="qr-info">
+          <h2 id="qr-title">Scan for Google Review ⭐</h2>
+          <p id="qr-desc">QR स्कैन करें, अच्छा comment चुनें और 10 सेकंड में Google Review दें।</p>
+          <div class="qr-switch">
+            <button type="button" class="qr-mode-btn active" data-mode="review">Review QR</button>
+            <button type="button" class="qr-mode-btn" data-mode="card">Card QR</button>
+          </div>
+        </div>
+      </div>
+
+      <button id="save-vcf-btn" class="save-vcf-btn" type="button">
+        💾 Save Showroom Contact in Phone
+      </button>
+    </div>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script>
+    (function () {
+      const qrBox = document.getElementById("card-qr");
+      const qrTitle = document.getElementById("qr-title");
+      const qrDesc = document.getElementById("qr-desc");
+
+      const baseOrigin = window.location.href.replace(/card\.html.*$/, "");
+      const reviewPageUrl = baseOrigin + "index.html";
+      const cardPageUrl = window.location.href.split("?")[0];
+
+      function renderCardQR(mode) {
+        qrBox.innerHTML = "";
+        const target = mode === "card" ? cardPageUrl : reviewPageUrl;
+        qrTitle.textContent = mode === "card" ? "Scan to Open Visiting Card" : "Scan for Google Review ⭐";
+        qrDesc.textContent =
+          mode === "card"
+            ? "फोन में Shri Sai Motors का नंबर, लोकेशन और सभी सेवाएं सेव करें।"
+            : "QR स्कैन करें, अच्छा comment चुनें और 10 सेकंड में Google Review दें।";
+
+        if (typeof QRCode !== "undefined") {
+          new QRCode(qrBox, {
+            text: target,
+            width: 92,
+            height: 92,
+            colorDark: "#111827",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.M,
+          });
+        }
+      }
+
+      renderCardQR("review");
+
+      document.querySelectorAll(".qr-mode-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".qr-mode-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderCardQR(btn.dataset.mode);
+        });
+      });
+
+      // Save .vcf contact file
+      document.getElementById("save-vcf-btn").addEventListener("click", () => {
+        const vcf = [
+          "BEGIN:VCARD",
+          "VERSION:3.0",
+          "FN:Shri Sai Motors - Hero MotoCorp",
+          "ORG:Shri Sai Motors - Hero MotoCorp",
+          "TEL;TYPE=CELL:+919336531183",
+          "ADR;TYPE=WORK:;;Mahuadih, Hata Road;Deoria;UP;274201;India",
+          "URL:" + cardPageUrl,
+          "END:VCARD",
+        ].join("\n");
+        const blob = new Blob([vcf], { type: "text/vcard" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "Shri-Sai-Motors-Hero.vcf";
+        a.click();
+      });
+
+      document.getElementById("print-card-btn").addEventListener("click", () => window.print());
+
+      document.getElementById("download-card-btn").addEventListener("click", async () => {
+        const card = document.getElementById("visiting-card");
+        if (typeof html2canvas === "undefined") return window.print();
+        const canvas = await html2canvas(card, { scale: 3, useCORS: true });
+        const a = document.createElement("a");
+        a.href = canvas.toDataURL("image/png");
+        a.download = "shri-sai-motors-visiting-card.png";
+        a.click();
+      });
+
+      document.getElementById("share-card-btn").addEventListener("click", () => {
+        const msg = `Shri Sai Motors - Hero MotoCorp (Mahuadih, Hata Road, Deoria)\n📞 +91 9336531183\nDigital Visiting Card: ${cardPageUrl}`;
+        window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank", "noopener,noreferrer");
+      });
+    })();
+  </script>
+</body>
+</html>
