@@ -115,7 +115,7 @@
       card.addEventListener("click", () => {
         selectComment(item);
         showToast("Comment selected! Ready to post.");
-        document.querySelector(".bottom-dock")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        document.querySelector(".bottom-dock")?.scrollIntoView({ behavior: "smooth", block: "center" });
       });
       card.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
